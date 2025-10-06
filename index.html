@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Green's Associates — Construction</title>
+  <meta name="description" content="Green's Associates — Construction, renovation & project delivery." />
+  <style>
+    /* ====== Theme colors ====== */
+    :root {
+      --navy: #06283D;
+      --darkgreen: #0B6B3A;
+      --accentblue: #0EA5E9;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --glass: rgba(255, 255, 255, 0.7);
+    }
+
+    /* ====== Base / Reset ====== */
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #f6f9fb 0%, #f8fafc 100%);
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    img {
+      max-width: 100%;
+      display: block
+    }
+
+    /* ====== Layout ====== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(6, 40, 61, 0.05)
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--navy), var(--darkgreen));
+      box-shadow: 0 6px 18px rgba(6, 40, 61, 0.12);
+    }
+
+    .nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    /* ====== Buttons ====== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 0;
+      background: linear-gradient(135deg, var(--darkgreen), var(--accentblue));
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(6, 40, 61, 0.12);
+      transition: all 0.25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(6, 40, 61, 0.18)
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--navy);
+      color: var(--navy);
+      padding: 8px 12px;
+      transition: all 0.25s
+    }
+
+    .btn-ghost:hover {
+      background: var(--accentblue);
+      color: white;
+      transform: translateY(-2px)
+    }
+
+    .small-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(6, 40, 61, 0.06);
+      background: transparent;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .small-btn:hover {
+      background: var(--accentblue);
+      color: white;
+      transform: translateY(-1px)
+    }
+
+    /* ====== Hero / Slideshow ====== */
+    .hero {
+      margin-top: 18px;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(6, 40, 61, 0.08)
+    }
+
+    .slides {
+      position: relative;
+      height: 56vh;
+      min-height: 320px;
+      background: #e2eef0
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 700ms cubic-bezier(.2, .9, .3, 1);
+      display: flex;
+      align-items: center
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .slide-image {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      filter: contrast(0.95) saturate(1.02)
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      margin-left: 4%;
+      background: linear-gradient(180deg, rgba(6, 40, 61, 0.85), rgba(11, 107, 58, 0.75));
+      padding: 22px;
+      border-radius: 10px;
+      color: white;
+      transform: translateY(8px);
+      opacity: 0;
+      animation: slideUp .8s forwards .25s;
+    }
+
+    @keyframes slideUp {
+      to {
+        transform: none;
+        opacity: 1
+      }
+    }
+
+    .slide h1 {
+      font-size: clamp(20px, 4vw, 34px);
+      margin: 0 0 6px;
+      font-weight: 700
+    }
+
+    .slide p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: clamp(13px, 2.2vw, 16px)
+    }
+
+    .slide-controls {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 5
+    }
+
+    .indicator {
+      width: 58px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.48);
+      cursor: pointer;
+      opacity: 0.9
+    }
+
+    .indicator.active {
+      background: white;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12)
+    }
+
+    /* ====== Projects ====== */
+    section.projects {
+      padding: 44px 0
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 18px
+    }
+
+    @media(min-width:640px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(min-width:980px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(6, 40, 61, 0.06);
+      box-shadow: 0 12px 30px rgba(6, 40, 61, 0.04);
+      position: relative;
+      transition: all 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(6, 40, 61, 0.12);
+    }
+
+    .card img {
+      height: 180px;
+      object-fit: cover;
+      width: 100%
+    }
+
+    .card-body {
+      padding: 14px
+    }
+
+    .card-title {
+      font-weight: 700;
+      margin: 0 0 6px;
+      font-size: 16px
+    }
+
+    .card-sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0
+    }
+
+    /* bookmark ribbon effect */
+    .card::after {
+      content: 'Featured';
+      position: absolute;
+      top: 12px;
+      right: -28px;
+      transform: rotate(45deg);
+      background: var(--accentblue);
+      color: white;
+      padding: 4px 32px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      display: block;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px
+    }
+
+    /* ====== About / Contact ====== */
+    .about {
+      padding: 44px 0;
+      background: #f1f5f9;
+      border-top: 1px solid rgba(6, 40, 61, 0.03)
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px
+    }
+
+    .contact-card {
+      background: linear-gradient(180deg, #ffffff, #e3f2fd);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(6, 40, 61, 0.04);
+      min-width: 180px;
+      flex: 1 1 200px;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(6, 40, 61, 0.12)
+    }
+
+    .contact-card div {
+      margin: 0
+    }
+
+    footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center
+    }
+
+    /* ====== Modals ====== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 80
+    }
+
+    .modal {
+      width: clamp(300px, 92vw, 880px);
+      max-height: 92vh;
+      overflow: auto;
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      transform: translateY(18px);
+      opacity: 0;
+      transition: all 280ms cubic-bezier(.2, .9, .3, 1)
+    }
+
+    .overlay.show .modal {
+      transform: none;
+      opacity: 1
+    }
+
+    .modal .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px
+    }
+
+    .modal .modal-body {
+      margin-top: 12px
+    }
+
+    .close-x {
+      background: var(--accentblue);
+      border: 0;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.25s
+    }
+
+    .close-x:hover {
+      background: var(--darkgreen);
+      transform: translateY(-1px)
+    }
+
+    /* ====== Gallery inside project modal ====== */
+    .gallery {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px
+    }
+
+    .gallery .thumb {
+      width: calc(50% - 4px);
+      border-radius: 8px;
+      overflow: hidden
+    }
+
+    .gallery .thumb img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover
+    }
+
+    @media(min-width:640px) {
+      .gallery .thumb {
+        width: calc(33.333% - 6px)
+      }
+
+      .gallery .thumb img {
+        height: 140px
+      }
+    }
+
+    /* ====== Inquiry Form ====== */
+    form .row {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 12px
+    }
+
+    label {
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #0f172a
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(6, 40, 61, 0.08);
+      outline: none;
+      font-size: 14px;
+      background: #fff;
+      transition: border 0.25s
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accentblue)
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .error {
+      color: #b91c1c;
+      font-size: 13px;
+      margin-top: 6px
+    }
+
+    /* ====== small helpers ====== */
+    .flex {
+      display: flex
+    }
+
+    .gap-8 {
+      gap: 8px
+    }
+
+    .mb-6 {
+      margin-bottom: 18px
+    }
+
+    .mt-4 {
+      margin-top: 14px
+    }
+
+    .center {
+      text-align: center
+    }
+
+    /* ====== Responsive tweaks ====== */
+    @media(max-width:640px) {
+      .slide-content {
+        max-width: 88%;
+        margin-left: 6%
+      }
+
+      .slide-controls {
+        right: 10px;
+        top: 10px
+      }
+
+      .logo {
+        width: 48px;
+        height: 48px
+      }
+
+      header .nav {
+        display: none
+      }
+
+      header .mobile-inquiry {
+        display: inline-flex
+      }
+    }
+
+    @media(min-width:641px) {
+      header .mobile-inquiry {
+        display: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden>GA</div>
+        <div>
+          <div style="font-weight:700">Green's Associates</div>
+          <div style="font-size:13px;color:var(--muted)">Construction • Renovation • Fit-out</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#about" class="nav-link">About</a>
+        <button class="btn" id="headerInquiryBtn">Send Inquiry</button>
+      </nav>
+
+      <button class="btn mobile-inquiry" id="mobileInquiryBtn" aria-label="Open inquiry on mobile">Inquiry</button>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:18px;padding-bottom:40px">
+    <!-- HERO / SLIDESHOW -->
+    <section class="hero" aria-label="Hero">
+      <div class="slides" id="slides">
+        <!-- slide 0 -->
+        <div class="slide active" data-index="0" aria-hidden="false">
+          <img class="slide-image"
+            src="assets/main page.svg"
+            alt="Construction team on site">
+          <div class="slide-content" role="region" aria-labelledby="slide-1-title">
+            <h1 id="slide-1-title">Trusted Construction Partners</h1>
+            <p>Delivering quality, on time — with safety and sustainability at the core.</p>
+            <div style="margin-top:12px;display:flex;gap:10px">
+              <button class="btn" id="heroInquiry0">Send Inquiry</button>
+              <button class="btn-ghost" id="viewProjectsBtn">View Projects</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- slide 1 -->
+        <div class="slide" data-index="1" aria-hidden="true">
+          <img class="slide-image"
+            src="https://media.slidesgo.com/storage/28627091/construction-project-proposal1669814634.jpg"
+            alt="Sustainable residential building">
+          <div class="slide-content" role="region" aria-labelledby="slide-2-title">
+            <h1 id="slide-2-title">Sustainable Builds, Smart Value</h1>
+            <p>We prioritize efficient materials and long-term performance for your projects.</p>
+            <div style="margin-top:12px;display:flex;gap:10px">
+              <button class="btn" id="heroInquiry1">Send Inquiry</button>
+              <button class="btn-ghost" id="viewProjectsBtn2">View Projects</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- slide 2 -->
+        <div class="slide" data-index="2" aria-hidden="true">
+          <img class="slide-image"
+            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=2000&q=60&auto=format&fit=crop"
+            alt="Industrial construction site">
+          <div class="slide-content" role="region" aria-labelledby="slide-3-title">
+            <h1 id="slide-3-title">Industrial & Commercial Delivery</h1>
+            <p>Large scale projects, precise coordination and reliable timelines.</p>
+            <div style="margin-top:12px;display:flex;gap:10px">
+              <button class="btn" id="heroInquiry2">Send Inquiry</button>
+              <button class="btn-ghost" id="viewProjectsBtn3">View Projects</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- indicators -->
+        <div class="slide-controls" id="slideIndicators" aria-hidden="false">
+          <div class="indicator active" data-to="0" title="Slide 1"></div>
+          <div class="indicator" data-to="1" title="Slide 2"></div>
+          <div class="indicator" data-to="2" title="Slide 3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="projects" aria-labelledby="projectsTitle">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <h2 id="projectsTitle" style="margin:0;font-size:22px">Projects</h2>
+          <p class="muted" style="margin:6px 0 0">Selected projects — click to read details or send an inquiry.</p>
+        </div>
+        <div>
+          <button class="btn" id="projectsInquiryBtn">Send Inquiry</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" style="margin-top:18px">
+        <!-- Project 1 -->
+        <article class="card" data-id="1" data-title="Riverside Office Complex"
+          data-short="Commercial office building renovation"
+          data-desc="A multi-floor office renovation featuring sustainable materials, new façade, and updated MEP systems. Scope included structural reinforcement of the north wing, full interior fit-out, and external landscaping. Completed ahead of schedule with safety record of 0 LTI."
+          data-images='["https://fataniestate.com/wp-content/uploads/2023/10/500-SQ-Yards-Bungalow-for-Sale-in-DHA-Phase-8-Karachi-2.png","https://fataniestate.com/wp-content/uploads/2023/10/500-SQ-Yards-Bungalow-for-Sale-in-DHA-Phase-8-Karachi.png","https://fataniestate.com/wp-content/uploads/2023/10/500-SQ-Yards-Bungalow-for-Sale-in-DHA-Phase-8-Karachi.png"]'>
+          <img
+            src="https://fataniestate.com/wp-content/uploads/2023/10/500-SQ-Yards-Bungalow-for-Sale-in-DHA-Phase-8-Karachi-3.png"
+            alt="Riverside Office Complex">
+          <div class="card-body">
+            <div class="card-title">Riverside Office Complex</div>
+            <div class="card-sub">Commercial office building renovation</div>
+            <div class="card-actions">
+              <button class="small-btn viewBtn">View</button>
+              <button class="small-btn" style="background:var(--darkgreen);color:white;border:0"
+                data-action="inquire">Send Inquiry</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card" data-id="2" data-title="Greenfield Apartments" data-short="Residential complex — 48 units"
+          data-desc="A mid-rise residential project with 48 energy-efficient units, rooftop solar, and community green spaces. We delivered an efficient envelope and high-quality finishes tuned to budget."
+          data-images='["https://fataniestate.com/wp-content/uploads/2025/08/WhatsApp-Image-2025-08-29-at-5.54.30-PM-2.jpeg","https://fataniestate.com/wp-content/uploads/2025/08/WhatsApp-Image-2025-08-29-at-5.54.29-PM.jpeg","https://fataniestate.com/wp-content/uploads/2025/08/WhatsApp-Image-2025-08-29-at-5.54.31-PM.jpeg"]'>
+          <img src="https://fataniestate.com/wp-content/uploads/2025/08/WhatsApp-Image-2025-08-29-at-5.54.28-PM.jpeg"
+            alt="Greenfield Apartments">
+          <div class="card-body">
+            <div class="card-title">Greenfield Apartments</div>
+            <div class="card-sub">Residential complex — 48 units</div>
+            <div class="card-actions">
+              <button class="small-btn viewBtn">View</button>
+              <button class="small-btn" style="background:var(--darkgreen);color:white;border:0"
+                data-action="inquire">Send Inquiry</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card" data-id="3" data-title="Coastal Warehouse" data-short="Industrial — new build"
+          data-desc="A robust single-storey warehouse designed for heavy logistics operations. Included durable slab-on-grade, insulated metal panels, and bespoke dock solutions."
+          data-images='["https://fataniestate.com/wp-content/uploads/2025/08/WhatsApp-Image-2025-08-29-at-4.27.43-PM.jpeg","https://fataniestate.com/wp-content/uploads/2025/08/WhatsApp-Image-2025-08-29-at-4.27.32-PM.jpeg","https://fataniestate.com/wp-content/uploads/2025/08/WhatsApp-Image-2025-08-29-at-4.27.34-PM.jpeg"]'>
+          <img src="https://fataniestate.com/wp-content/uploads/2025/08/e958584d-759c-45cc-b3ef-c0087fd1b506.jpg"
+            alt="Coastal Warehouse">
+          <div class="card-body">
+            <div class="card-title">Coastal Warehouse</div>
+            <div class="card-sub">Industrial — new build</div>
+            <div class="card-actions">
+              <button class="small-btn viewBtn">View</button>
+              <button class="small-btn" style="background:var(--darkgreen);color:white;border:0"
+                data-action="inquire">Send Inquiry</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT & CONTACT -->
+    <section id="about" class="about" aria-labelledby="aboutTitle">
+      <h3 id="aboutTitle" style="margin:0;font-size:20px">About Green's Associates</h3>
+      <p class="muted" style="margin-top:8px">We specialize in commercial, residential and industrial construction with
+        a focus on safety, quality and sustainability.</p>
+
+      <a href="tel:+923218269292" style="text-decoration:none;">
+        <div class="contact-cards" style="margin-top:12px">
+          <div class="contact-card">
+            <div style="font-size:13px;color:var(--muted)">Phone</div>
+            <div style="font-weight:600;margin-top:6px">+93 321 8269292</div>
+          </div>
+      </a>
+
+      <a href="mailto:greens9292@gmail.com" style="text-decoration:none;">
+        <div class="contact-card">
+          <div style="font-size:13px;color:var(--muted)">Email</div>
+          <div style="font-weight:600;margin-top:6px">greens9292@gmail.com</div>
+        </div>
+      </a>
+      </div>
+
+      <footer style="margin-top:18px;color:var(--muted);font-size:13px">© <span id="y"></span> Green's Associates — All
+        rights reserved</footer>
+    </section>
+  </main>
+
+  <!-- PROJECT MODAL TEMPLATE -->
+  <div id="projectOverlay" class="overlay" style="display:none" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal" role="document" aria-labelledby="projectModalTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="projectModalTitle" style="margin:0;font-size:18px"></h3>
+          <div id="projectShort" class="muted" style="margin-top:6px"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn" id="projectInquiryBtn">Send Inquiry</button>
+          <button class="close-x" id="projectCloseBtn" aria-label="Close project">Close</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div id="projectDesc" style="margin-top:8px;color:var(--muted)"></div>
+        <div class="gallery" id="projectGallery" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INQUIRY MODAL -->
+  <div id="inquiryOverlay" class="overlay" style="display:none" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal" role="document" aria-labelledby="inquiryTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="inquiryTitle" style="margin:0">Send Inquiry</h3>
+          <div class="muted" id="inquirySubtitle" style="margin-top:6px">Please fill required fields</div>
+        </div>
+        <div>
+          <button class="close-x" id="inquiryCloseBtn" aria-label="Close form">Close</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <form id="inquiryForm">
+          <div class="row">
+            <label for="inpName">Name *</label>
+            <input id="inpName" name="name" type="text" required placeholder="Your full name">
+            <div class="error" id="errName" style="display:none"></div>
+          </div>
+
+          <div class="row">
+            <label for="inpEmail">Email *</label>
+            <input id="inpEmail" name="email" type="email" required placeholder="you@example.com">
+            <div class="error" id="errEmail" style="display:none"></div>
+          </div>
+
+          <div class="row">
+            <label for="inpPhone">Phone number *</label>
+            <input id="inpPhone" name="phone" type="text" required placeholder="+92 3123456789">
+            <div class="error" id="errPhone" style="display:none"></div>
+          </div>
+
+          <div class="row">
+            <label for="inpPurpose">Purpose of contact *</label>
+            <select id="inpPurpose" name="purpose" required>
+              <option value="">Select purpose</option>
+              <option>Request a quote</option>
+              <option>Project consultation</option>
+              <option>Partnership / subcontract</option>
+              <option>Other</option>
+            </select>
+            <div class="error" id="errPurpose" style="display:none"></div>
+          </div>
+
+          <!-- optional fields -->
+          <div class="row">
+            <label for="inpBudget">Optional — Budget estimate</label>
+            <input id="inpBudget" name="budget" type="text" placeholder="e.g. €120,000">
+          </div>
+          <div class="row">
+            <label for="inpLocation">Optional — Project location</label>
+            <input id="inpLocation" name="location" type="text" placeholder="City, address or region">
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
+            <button type="button" class="small-btn" id="inquiryCancel">Cancel</button>
+            <button type="submit" class="btn">Send Inquiry</button>
+          </div>
+
+          <div class="muted" style="margin-top:12px">Fields with * are mandatory. This form will open your email client
+            to send the inquiry (no backend).</div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== Basic helpers ======
+    const $ = (s, root = document) => root.querySelector(s);
+    const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+    const emailTo = "greens9292@gmail.com";
+
+    // Set year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // ====== Slideshow logic ======
+    (function () {
+      const slides = $$('.slide');
+      const indicators = $$('.indicator');
+      let idx = 0;
+      let autoplay = true;
+      let timer;
+
+      function show(i) {
+        slides.forEach(s => {
+          s.classList.toggle('active', +s.dataset.index === i);
+          s.setAttribute('aria-hidden', +s.dataset.index !== i);
+        });
+        indicators.forEach((ind, j) => ind.classList.toggle('active', j === i));
+        idx = i;
+      }
+
+      function startAuto() {
+        timer = setInterval(() => {
+          show((idx + 1) % slides.length);
+        }, 4500);
+      }
+      function stopAuto() { clearInterval(timer); }
+
+      indicators.forEach(ind => {
+        ind.addEventListener('click', () => {
+          show(+ind.dataset.to);
+          stopAuto();
+          autoplay = false;
+        });
+      });
+
+      // hero inquiry buttons jump to the modal
+      ['heroInquiry0', 'heroInquiry1', 'heroInquiry2'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => openInquiry({ title: document.querySelector('.slide[data-index="' + id.replace('heroInquiry', '') + '"] .slide-content h1').innerText }));
+      });
+
+      // start
+      show(0);
+      startAuto();
+
+      // pause on hover
+      const slidesRoot = document.getElementById('slides');
+      slidesRoot.addEventListener('mouseenter', () => stopAuto());
+      slidesRoot.addEventListener('mouseleave', () => { if (autoplay) startAuto(); });
+    })();
+
+    // ====== Smooth scroll to projects ======
+    ['viewProjectsBtn', 'viewProjectsBtn2', 'viewProjectsBtn3'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => {
+        document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // ====== Project modal ======
+    const projectOverlay = document.getElementById('projectOverlay');
+    const projectModalTitle = document.getElementById('projectModalTitle');
+    const projectShort = document.getElementById('projectShort');
+    const projectDesc = document.getElementById('projectDesc');
+    const projectGallery = document.getElementById('projectGallery');
+    const projectCloseBtn = document.getElementById('projectCloseBtn');
+    const projectInquiryBtn = document.getElementById('projectInquiryBtn');
+
+    function openProject(data) {
+      const images = JSON.parse(data.dataset.images || '[]');
+      const title = data.dataset.title || '';
+      const short = data.dataset.short || '';
+      const desc = data.dataset.desc || '';
+
+      projectModalTitle.textContent = title;
+      projectShort.textContent = short;
+      projectDesc.textContent = desc;
+
+      // build gallery
+      projectGallery.innerHTML = '';
+      images.forEach((src, i) => {
+        const d = document.createElement('div');
+        d.className = 'thumb';
+        d.innerHTML = `<img src="${src}" alt="${title} image ${i + 1}" loading="lazy">`;
+        projectGallery.appendChild(d);
+      });
+
+      // attach inquiry context
+      projectInquiryBtn.dataset.projectTitle = title;
+
+      projectOverlay.style.display = 'flex';
+      // small trap for animation
+      setTimeout(() => projectOverlay.classList.add('show'), 10);
+      projectOverlay.setAttribute('aria-hidden', 'false');
+
+      // lock scroll
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProject() {
+      projectOverlay.classList.remove('show');
+      setTimeout(() => {
+        projectOverlay.style.display = 'none';
+        projectOverlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }, 260);
+    }
+
+    $$('.viewBtn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const card = e.target.closest('.card');
+        if (card) openProject(card);
+      });
+    });
+
+    projectCloseBtn.addEventListener('click', closeProject);
+    projectOverlay.addEventListener('click', (e) => {
+      if (e.target === projectOverlay) closeProject();
+    });
+
+    // project inquiry uses same inquiry modal but pre-fills title
+    projectInquiryBtn.addEventListener('click', (e) => {
+      const title = e.currentTarget.dataset.projectTitle || 'Project Inquiry';
+      openInquiry({ title });
+    });
+
+    // also hook product card "Send Inquiry" buttons
+    $$('[data-action="inquire"]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const card = e.target.closest('.card');
+        const data = card ? { title: card.dataset.title } : null;
+        openInquiry(data);
+      });
+    });
+
+    // ====== Inquiry modal logic & validation ======
+    const inquiryOverlay = document.getElementById('inquiryOverlay');
+    const inquiryCloseBtn = document.getElementById('inquiryCloseBtn');
+    const inquiryCancel = document.getElementById('inquiryCancel');
+    const inquiryForm = document.getElementById('inquiryForm');
+    const inquiryTitle = document.getElementById('inquiryTitle');
+    const inquirySubtitle = document.getElementById('inquirySubtitle');
+
+    const inpName = document.getElementById('inpName');
+    const inpEmail = document.getElementById('inpEmail');
+    const inpPhone = document.getElementById('inpPhone');
+    const inpPurpose = document.getElementById('inpPurpose');
+    const inpBudget = document.getElementById('inpBudget');
+    const inpLocation = document.getElementById('inpLocation');
+
+    const errName = document.getElementById('errName');
+    const errEmail = document.getElementById('errEmail');
+    const errPhone = document.getElementById('errPhone');
+    const errPurpose = document.getElementById('errPurpose');
+
+    // open inquiry modal with optional context object {title: 'Project name'}
+    function openInquiry(context) {
+      inquiryTitle.textContent = context && context.title ? `Send Inquiry — ${context.title}` : 'Send Inquiry';
+      inquirySubtitle.textContent = context && context.title ? `About: ${context.title}` : 'Please fill required fields';
+
+      // clear previous errors but keep values
+      hideErrors();
+
+      inquiryOverlay.style.display = 'flex';
+      setTimeout(() => inquiryOverlay.classList.add('show'), 10);
+      inquiryOverlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeInquiry() {
+      inquiryOverlay.classList.remove('show');
+      setTimeout(() => {
+        inquiryOverlay.style.display = 'none';
+        inquiryOverlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }, 260);
+    }
+
+    function hideErrors() {
+      [errName, errEmail, errPhone, errPurpose].forEach(el => { el.style.display = 'none'; el.textContent = ''; });
+    }
+
+    function validateInquiry() {
+      let ok = true;
+      hideErrors();
+      if (!inpName.value.trim()) { errName.textContent = 'Name is required'; errName.style.display = 'block'; ok = false; }
+      if (!/^\S+@\S+\.\S+$/.test(inpEmail.value.trim())) { errEmail.textContent = 'Valid email is required'; errEmail.style.display = 'block'; ok = false; }
+      if (!inpPhone.value.trim()) { errPhone.textContent = 'Phone number is required'; errPhone.style.display = 'block'; ok = false; }
+      if (!inpPurpose.value.trim()) { errPurpose.textContent = 'Purpose is required'; errPurpose.style.display = 'block'; ok = false; }
+      return ok;
+    }
+
+    inquiryForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!validateInquiry()) return;
+
+      // build mailto
+      const subject = encodeURIComponent(`Inquiry: ${inquiryTitle.textContent.replace('Send Inquiry — ', '')}`);
+      const lines = [
+        `Name: ${inpName.value.trim()}`,
+        `Email: ${inpEmail.value.trim()}`,
+        `Phone: ${inpPhone.value.trim()}`,
+        `Purpose: ${inpPurpose.value.trim()}`
+      ];
+      if (inpBudget.value.trim()) lines.push(`Budget estimate: ${inpBudget.value.trim()}`);
+      if (inpLocation.value.trim()) lines.push(`Project location: ${inpLocation.value.trim()}`);
+      lines.push('');
+      lines.push('---');
+      lines.push('Sent from Green\'s Associates website');
+
+      const body = encodeURIComponent(lines.join('\n'));
+      // Open mail client
+      window.location.href = `mailto:${encodeURIComponent(emailTo)}?subject=${subject}&body=${body}`;
+
+      closeInquiry();
+    });
+
+    inquiryCloseBtn.addEventListener('click', closeInquiry);
+    inquiryCancel.addEventListener('click', closeInquiry);
+    inquiryOverlay.addEventListener('click', (e) => {
+      if (e.target === inquiryOverlay) closeInquiry();
+    });
+
+    // hook header buttons
+    $('#headerInquiryBtn').addEventListener('click', () => openInquiry({}));
+    $('#mobileInquiryBtn').addEventListener('click', () => openInquiry({}));
+    $('#projectsInquiryBtn').addEventListener('click', () => openInquiry({}));
+
+    // header project "send inquiry" in mobile and hero buttons are handled earlier
+
+    // ====== tiny accessibility keyboard handlers ======
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (projectOverlay.style.display === 'flex') closeProject();
+        if (inquiryOverlay.style.display === 'flex') closeInquiry();
+      }
+    });
+
+    // ensure tab focus remains usable — small focus trap (keeps natural)
+    // (For more advanced accessibility, integrate a focus-trap library. This is a minimal approach.)
+    document.addEventListener('focusin', (e) => {
+      const overlayVisible = (projectOverlay.style.display === 'flex' || inquiryOverlay.style.display === 'flex');
+      if (!overlayVisible) return;
+      // if focus goes outside overlays, bring it back to overlay
+      if (projectOverlay.style.display === 'flex' && !projectOverlay.contains(e.target)) {
+        projectCloseBtn.focus();
+      } else if (inquiryOverlay.style.display === 'flex' && !inquiryOverlay.contains(e.target)) {
+        inquiryCloseBtn.focus();
+      }
+    });
+
+    // small optimization: lazy-load gallery images when opening project modal (images already have full src)
+    // Completed.
+  </script>
+</body>
+
+</html>
